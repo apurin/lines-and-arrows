@@ -16,8 +16,9 @@ than in the repository.
 
 ## Deploying
 
-Deploy after `npm run website:prepare`, from a clean checkout of the commit to
-publish. `railway up` uploads the working tree, not the commit, so anything
+Deploy from a clean checkout of the commit to publish, after `npm ci` and
+`npm run website:prepare`; the prepare step builds the CDN bundle with esbuild,
+so it fails without installed dependencies. `railway up` uploads the working tree, not the commit, so anything
 uncommitted and not ignored ships too. The CLI reads a workspace token from
 `RAILWAY_API_TOKEN`. Such a token cannot run `railway link`, so pass the
 project ID shown in the project's settings in the Railway dashboard.
